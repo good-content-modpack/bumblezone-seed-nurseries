@@ -80,8 +80,10 @@ def check(pack, cache):
     untagged = {'minecraft:spore_blossom', 'hexerei:flowering_lily_pad', 'ars_elemental:spore_blossom_up',
                 'the_deep_void:corpse_blossom', 'the_deep_void:pus_flower', 'the_deep_void:void_blossom', 'the_deep_void:void_rose',
                 'goety:corpse_blossom', 'twilightforest:huge_water_lily', 'projectvibrantjourneys:pink_lotus',
-                'regions_unexplored:flowering_lily_pad', 'regions_unexplored:cactus_flower',
-                'regions_unexplored:cave_hyssop', 'regions_unexplored:cattail', 'eanimod:growable_cornflower'}
+                'eanimod:growable_cornflower'}
+    assert len(flowers) == 47, 'Re-review retained flower definitions'
+    assert 'regions_unexplored:' not in json.dumps([catalog, exclusions])
+    assert not any('regionsunexplored' in name.lower() for name in pinned)
     untagged.update('projectvibrantjourneys:' + color + '_wildflowers' for color in ['blue', 'mixed', 'orange', 'purple', 'white', 'yellow'])
     assert untagged <= plants, 'Source-reviewed decorative flower disappeared from catalogue'
 
@@ -109,14 +111,11 @@ def check(pack, cache):
     # Bytecode symbol contracts for each optional direct-native bonemeal override. This is
     # input verification, not evidence that mixins applied or that runtime behavior passed.
     expected = {
-        'RegionsUnexploredForge-0.5.6+1.20.1.jar': [
-            'net/regions_unexplored/world/level/block/plant/tall/RuDoubleFlowerBlock.class',
-            'net/regions_unexplored/world/level/block/plant/aquatic/FloweringLilyBlock.class',
-            'net/regions_unexplored/world/level/block/plant/flower/GroundCoverBlock.class'],
         'the_deep_void-1.99.6-forge-1.20.1.jar': ['net/sombrius/thedeepvoid/block/VoidBlossomBlock.class'],
         'goety-2.5.61.1.jar': ['com/Polarice3/Goety/common/blocks/CorpseBlossomBlock.class'],
     }
     mixin = (root / 'src/main/java/com/bettercontent/betterbumblezonecrops/mixin/ModFlowerBonemealMixin.java').read_text()
+    assert 'regions_unexplored' not in mixin
     for filename, classes in expected.items():
         assert filename in pinned, 'Re-review optional flower hooks for changed pin: ' + filename
         with ZipFile(cache / filename) as archive:
