@@ -1,6 +1,7 @@
 // SOURCE SDK only: authored unconditional tag providers plus mandatory non-client transitives.
 // Current production BOTH pins; not new shipped mods.toml dependencies. Required GameTests remain11.
 // Existing Farmer's Delight and special Bumblezone development remap stay in build.gradle.kts.
+// Midgard's inline-SRG dependencies are mapped in native-canonical-providers.gradle.
 dependencies {
     runtimeOnly fg.deobf('curse.maven:aether-255308:6134920') // aether; mods/aether.pw.toml
     runtimeOnly fg.deobf('curse.maven:ars-elemental-561470:8399870') // ars_elemental; mods/ars-elemental.pw.toml
@@ -9,13 +10,16 @@ dependencies {
     runtimeOnly fg.deobf('curse.maven:born-in-chaos-686437:7917933') // born_in_chaos_v1; mods/born-in-chaos.pw.toml
     runtimeOnly fg.deobf('curse.maven:citadel-331936:7476570') // citadel; mods/citadel.pw.toml
     runtimeOnly fg.deobf('curse.maven:curios-309927:6418456') // curios; mods/curios.pw.toml
+    runtimeOnly fg.deobf('curse.maven:dynamictrees-252818:8227003') // dynamictrees; mods/dynamictrees.pw.toml
     runtimeOnly fg.deobf('curse.maven:genetic-animals-313213:9708517') // eanimod; mods/genetic-animals.pw.toml
     runtimeOnly fg.deobf('curse.maven:farmers-respite-551453:5543547') // farmersrespite; mods/farmers-respite.pw.toml
     runtimeOnly fg.deobf('curse.maven:geckolib-388172:9842853') // geckolib; mods/geckolib.pw.toml
     runtimeOnly fg.deobf('curse.maven:goety-586095:9943040') // goety; mods/goety.pw.toml
     runtimeOnly fg.deobf('curse.maven:hexerei-548599:6314111') // hexerei; mods/hexerei.pw.toml
     runtimeOnly fg.deobf('curse.maven:ice-and-fire-dragons-264231:5633453') // iceandfire; mods/ice-and-fire-dragons.pw.toml
+    runtimeOnly fg.deobf('curse.maven:lithostitched-936015:9486341') // lithostitched; mods/lithostitched.pw.toml
     runtimeOnly fg.deobf('curse.maven:selene-499980:9493250') // moonlight; mods/selene.pw.toml
+    runtimeOnly fg.deobf('curse.maven:patchouli-306770:7731017') // dynamictrees:guide recipe; mods/patchouli.pw.toml
     runtimeOnly fg.deobf('curse.maven:project-vibrant-journeys-300297:8198495') // projectvibrantjourneys; mods/project-vibrant-journeys.pw.toml
     runtimeOnly fg.deobf('curse.maven:quark-243121:6427817') // quark; mods/quark.pw.toml
     runtimeOnly fg.deobf('curse.maven:supplementaries-412082:9635391') // supplementaries; mods/supplementaries.pw.toml

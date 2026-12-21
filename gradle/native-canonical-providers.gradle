@@ -10,6 +10,26 @@ import java.util.zip.ZipFile
 def binding = providers.environmentVariable('BC_CUSTOM_MOD_JAR_DIR')
 if (binding.present && binding.get().trim().isEmpty()) throw new GradleException('Empty canonical provider binding')
 def fixture = sourceSets.getByName('nativeFixture')
+// Midgard requires both mods. Their mixins use inline SRG selectors without a
+// refmap. Adapt only the official-mapped GameTest classpath; SDK checks still
+// verify the original archives against their pack pins.
+[ohthetrees: 'curse.maven:oh-the-trees-youll-grow-962544:7864095',
+ tectonic: 'curse.maven:tectonic-686836:7197834'].each { name, coordinate ->
+    def source = configurations.create(name + 'Development')
+    dependencies.add(source.name, fg.deobf(coordinate))
+    def output = layout.buildDirectory.file("development-dependencies/${name}-mapped.jar")
+    def mappings = layout.buildDirectory.file('createSrgToMcp/output.srg')
+    def mapped = tasks.register('remap' + name.capitalize() + 'Development', Exec) {
+        dependsOn 'createSrgToMcp'
+        inputs.files(source, mappings, 'scripts/remap-test-mixin-strings.py')
+        outputs.file(output)
+        doFirst {
+            commandLine 'python3', 'scripts/remap-test-mixin-strings.py', source.singleFile,
+                    mappings.get().asFile, output.get().asFile
+        }
+    }
+    dependencies.add(fixture.runtimeOnlyConfigurationName, files(mapped))
+}
 // The thin canonical Compat jar requires this version; flat-directory coordinates carry no
 // transitive metadata. Do not rely on an older copy nested in an unrelated upstream provider.
 dependencies.add(fixture.runtimeOnlyConfigurationName, 'io.github.llamalad7:mixinextras-forge:0.5.4')
@@ -18,7 +38,9 @@ def token = new File(nativeRun.workingDirectory).name
 def receipt = new File(nativeRun.workingDirectory, 'canonical-custom-providers.json')
 def providersRequired = [
     [mod_id: 'better_compat_fixes', artifact: 'better-compat-fixes-0.1.9.jar', repository: 'better-compat-fixes', notation: 'bettercontent.local.crops:better-compat-fixes:0.1.9'],
-    [mod_id: 'better_gameplay_notices', artifact: 'better-gameplay-notices-1.0.1.jar', repository: 'better-gameplay-notices', notation: 'bettercontent.local.crops:better-gameplay-notices:1.0.1']
+    [mod_id: 'better_gameplay_notices', artifact: 'better-gameplay-notices-1.0.1.jar', repository: 'better-gameplay-notices', notation: 'bettercontent.local.crops:better-gameplay-notices:1.0.1'],
+    // The canonical Farmer's Delight straw modifier decodes two Midgard block IDs.
+    [mod_id: 'midgard', artifact: 'better-midgard-1.3.1.jar', repository: 'better-midgard', notation: 'bettercontent.local.crops:better-midgard:1.3.1']
 ]
 if (binding.present) {
     repositories.flatDir {

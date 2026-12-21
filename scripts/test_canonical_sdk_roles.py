@@ -33,6 +33,8 @@ class RoleControls(unittest.TestCase):
     def test_known_bumblezone_file_inherited_role_is_exact(self):
         root = Path(__file__).resolve().parents[1]
         expected = ['nativeFixtureRuntimeOnly|build/development-dependencies/bumblezone-mapped.jar',
+                    'nativeFixtureRuntimeOnly|build/development-dependencies/ohthetrees-mapped.jar',
+                    'nativeFixtureRuntimeOnly|build/development-dependencies/tectonic-mapped.jar',
                     'runtimeOnly|build/development-dependencies/bumblezone-mapped.jar']
         self.assertEqual(expected, json.loads((root/'gradle/native-sdk-roles.json').read_text())['declared_file_dependencies'])
         self.assertIn('configurations[fixture.runtimeOnlyConfigurationName].extendsFrom(configurations.runtimeOnly)',
@@ -40,7 +42,8 @@ class RoleControls(unittest.TestCase):
         self.spec['declared_file_dependencies'] = expected
         self.binding['actual_declared_sdk_files'] = expected.copy()
         roles.validate(self.binding, self.spec)
-        for bad in [expected[:1], expected[1:], expected + [expected[0]],
+        missing = [expected[:i] + expected[i+1:] for i in range(len(expected))]
+        for bad in [*missing, expected[:1], expected[-1:], expected + [expected[0]],
                     expected + ['nativeFixtureRuntimeOnly|unexpected.jar'],
                     expected + ['implementation|build/development-dependencies/bumblezone-mapped.jar']]:
             with self.subTest(files=bad):

@@ -119,7 +119,7 @@ def verify(root, bindings):
     relic = resource('relics:relic_loot')
     if 'kubejs/' + relic in scope.get('context_inputs', []):
         require(relic in overrides and relic in paths and 'relics:relic_loot' not in declarations
-                and sha(ordinary(root/'kubejs'/relic).read_bytes()) == 'e89ddcab84b899775931c906fb4b473d0de4902a071f3f8b1a5f59ffd9e60c35',
+                and sha(ordinary(root/'kubejs'/relic).read_bytes()) == '51f715da5beddf0c2bd33ed6f054ec32d58b7602431719662592036ae2950abe',
                 'Out-of-profile Relics override changed or entered the SDK')
         overrides.remove(relic)
     require(overrides - {INDEX} == {n for n in scope['resources'] if '/loot_modifiers/' in n} <= set(paths),

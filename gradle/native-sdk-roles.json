@@ -1,7 +1,9 @@
 {
   "schema": "bc.canonical_sdk_roles.v1",
   "extra_declaration_configurations": [
-    "bumblezoneDevelopment"
+    "bumblezoneDevelopment",
+    "ohthetreesDevelopment",
+    "tectonicDevelopment"
   ],
   "roles": [
     {
@@ -24,6 +26,13 @@
       "repository": "better-gameplay-notices",
       "mod_id": "better_gameplay_notices",
       "artifact": "better-gameplay-notices-1.0.1.jar"
+    },
+    {
+      "coordinate": "bettercontent.local.crops:better-midgard:1.3.1",
+      "role": "canonical_producer",
+      "repository": "better-midgard",
+      "mod_id": "midgard",
+      "artifact": "better-midgard-1.3.1.jar"
     },
     {
       "coordinate": "curse.maven:aether-255308:6134920",
@@ -70,6 +79,10 @@
       "role": "upstream_original"
     },
     {
+      "coordinate": "curse.maven:dynamictrees-252818:8227003",
+      "role": "upstream_original"
+    },
+    {
       "coordinate": "curse.maven:genetic-animals-313213:9708517",
       "role": "upstream_original"
     },
@@ -86,6 +99,18 @@
       "role": "upstream_original"
     },
     {
+      "coordinate": "curse.maven:lithostitched-936015:9486341",
+      "role": "upstream_original"
+    },
+    {
+      "coordinate": "curse.maven:oh-the-trees-youll-grow-962544:7864095",
+      "role": "upstream_original"
+    },
+    {
+      "coordinate": "curse.maven:patchouli-306770:7731017",
+      "role": "upstream_original"
+    },
+    {
       "coordinate": "curse.maven:project-vibrant-journeys-300297:8198495",
       "role": "upstream_original"
     },
@@ -99,6 +124,10 @@
     },
     {
       "coordinate": "curse.maven:supplementaries-412082:9635391",
+      "role": "upstream_original"
+    },
+    {
+      "coordinate": "curse.maven:tectonic-686836:7197834",
       "role": "upstream_original"
     },
     {
@@ -138,6 +167,8 @@
   ],
   "declared_file_dependencies": [
     "nativeFixtureRuntimeOnly|build/development-dependencies/bumblezone-mapped.jar",
+    "nativeFixtureRuntimeOnly|build/development-dependencies/ohthetrees-mapped.jar",
+    "nativeFixtureRuntimeOnly|build/development-dependencies/tectonic-mapped.jar",
     "runtimeOnly|build/development-dependencies/bumblezone-mapped.jar"
   ]
 }
