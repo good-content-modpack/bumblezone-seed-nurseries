@@ -18,6 +18,19 @@ class CultivarCatalogContractTest {
         assertNull(CultivarCatalog.byPlant("minecraft:stone"));
     }
 
+    @Test void wildFruitNeverEntersNurseriesOrHarvestRefunds() {
+        var moved = Set.of("apple_oak", "ancient_fruit", "sweet_berry", "sourceberry", "glow_berry",
+                "aether_blue_berry", "torchberry", "firethorn", "belladonna", "coffee", "melon", "chorus");
+        assertTrue(CultivarCatalog.ALL.stream().noneMatch(c -> moved.contains(c.id())));
+        for (String seed : Set.of("minecraft:melon_seeds", "minecraft:oak_sapling", "minecraft:chorus_flower",
+                "quark:ancient_sapling", "better_bumblezone_crops:ars_nouveau_sourceberry_seeds"))
+            assertNull(CultivarCatalog.bySeed(seed), seed);
+        assertNull(CultivarCatalog.byPlant("minecraft:sweet_berry_bush"));
+        assertNull(CultivarCatalog.byPlant("ars_nouveau:sourceberry_bush"));
+        assertEquals("pumpkin", CultivarCatalog.bySeed("minecraft:pumpkin_seeds").id());
+        assertEquals("cocoa", CultivarCatalog.byPlant("minecraft:cocoa").id());
+    }
+
     @Test void everyCultivarHasThePublicContractAndDistinctPropagule() throws Exception {
         try (var stream = getClass().getClassLoader().getResourceAsStream("defaults/cultivars.json")) {
             assertNotNull(stream);
