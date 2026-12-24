@@ -99,8 +99,8 @@ class CanonicalControls(unittest.TestCase):
 
     def test_actual_archive_exclusion_oracle_synthetic_negative_controls(self):
         directory, _, data = self.fixture()
-        for i, name in enumerate(['META-INF/mods.toml', 'com/bettercontent/betterbumblezonecrops/nativefixture/CanonicalDataFixture.class',
-                                  'com/bettercontent/betterbumblezonecrops/nativefixture/CanonicalDataFixture.java',
+        for i, name in enumerate(['META-INF/mods.toml', 'com/goodcontent/seednurseries/nativefixture/CanonicalDataFixture.class',
+                                  'com/goodcontent/seednurseries/nativefixture/CanonicalDataFixture.java',
                                   'bc_crops_canonical_source_scope.json', data['resources'][0]['resource']]):
             jar = directory/(str(i)+'.jar')
             with zipfile.ZipFile(jar, 'w') as z:
@@ -197,7 +197,7 @@ class CanonicalControls(unittest.TestCase):
         self.assertIn("create-328085:7178761", script)
         self.assertNotIn('miners-delight', script)
         self.assertNotIn('create-328085:7178761', (ROOT/'gradle/native-provider-closure.gradle').read_text())
-        source = (ROOT/'src/nativeFixture/java/com/bettercontent/betterbumblezonecrops/nativefixture/CanonicalDataFixture.java').read_text()
+        source = (ROOT/'src/nativeFixture/java/com/goodcontent/seednurseries/nativefixture/CanonicalDataFixture.java').read_text()
         for token in ('Pack.Position.TOP, true', 'resource.sourcePackId()', 'server.getResourceManager().getResource(id)',
                       'StandardOpenOption.CREATE_NEW', 'getSelectedIds()', 'globalIndexProjected', 'contextInputs'):
             self.assertIn(token, source)
@@ -299,15 +299,15 @@ class RootDataOwnerControls(unittest.TestCase):
         identities = copy.deepcopy(model['root_data_owner_inputs'])
         for origin in prepare.fixed_glm.ROOT_DATA_OWNERS:
             prepare.fixed_glm.verify_production_owner(SyntheticInputs(), {'origin': origin}, model)
-        wft = 'root://mods/better-wild-fruit-trees-0.1.1.jar'
-        crops = 'root://mods/better-bumblezone-crops-0.1.0.jar'
+        wft = 'root://mods/dynamic-trees-and-fruits-delight-wild-fruit-trees-and-berry-bushes-0.1.1.jar'
+        crops = 'root://mods/the-bumblezone-seed-nurseries-0.1.0.jar'
         # Explicit historical reviewed hashes, not admitted alternatives. They must FAIL.
         identities[wft]['metadata']['META-INF/mods.toml'] = '467882f4190fda767813e6d6cac16c60ede3438bd20f3e496eb08f3cccd1797e'
         with self.assertRaises(ValueError):
             prepare.fixed_glm.verify_production_owner(SyntheticInputs(), {'origin': wft}, model)
-        identities[crops]['data'].pop('data/better_bumblezone_crops/tags/blocks/decorative_flowers.json')
-        identities[crops]['data']['data/better_bumblezone_crops/tags/blocks/origin/bumblezone.json'] = '9cd98cd17cbec14714af5d99ef0edeff25d3ff1625ecf8593bbc268754532183'
-        identities[crops]['data']['data/better_bumblezone_crops/tags/items/seeds.json'] = 'd35926e8d8b52d3348aa648c3e0a40d68f7a5a50d45533b7379cc0ee8b1b1780'
+        identities[crops]['data'].pop('data/seed_nurseries/tags/blocks/decorative_flowers.json')
+        identities[crops]['data']['data/seed_nurseries/tags/blocks/origin/bumblezone.json'] = '9cd98cd17cbec14714af5d99ef0edeff25d3ff1625ecf8593bbc268754532183'
+        identities[crops]['data']['data/seed_nurseries/tags/items/seeds.json'] = 'd35926e8d8b52d3348aa648c3e0a40d68f7a5a50d45533b7379cc0ee8b1b1780'
         with self.assertRaises(ValueError):
             prepare.fixed_glm.verify_production_owner(SyntheticInputs(), {'origin': crops}, model)
         chemlib = 'root://mods/better-chemlib-hazards-0.2.0.jar'

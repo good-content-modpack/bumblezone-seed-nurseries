@@ -1,0 +1,23 @@
+{
+  "block.seed_nurseries.living_pollen_nursery": "Living Pollen Nursery",
+  "item.seed_nurseries.minecraft_carrot_seeds": "Carrot Seeds",
+  "item.seed_nurseries.minecraft_potato_seeds": "Potato Seeds",
+  "item.seed_nurseries.minecraft_brown_mushroom_spores": "Brown Mushroom Spores",
+  "item.seed_nurseries.minecraft_red_mushroom_spores": "Red Mushroom Spores",
+  "item.seed_nurseries.minecraft_kelp_spores": "Kelp Spores",
+  "item.seed_nurseries.minecraft_cocoa_cutting": "Cocoa Cutting",
+  "item.seed_nurseries.farmersdelight_onion_seeds": "Onion Seeds",
+  "item.seed_nurseries.farmersdelight_rice_seeds": "Rice Seeds",
+  "item.seed_nurseries.ubesdelight_garlic_seeds": "Garlic Seeds",
+  "item.seed_nurseries.ubesdelight_ginger_seeds": "Ginger Seeds",
+  "item.seed_nurseries.ubesdelight_ube_seeds": "Ube Seeds",
+  "item.seed_nurseries.minecraft_nether_wart_spores": "Nether Wart Spores",
+  "item.seed_nurseries.minecraft_sugar_cane_cutting": "Sugar Cane Cutting",
+  "item.seed_nurseries.minecraft_cactus_cutting": "Cactus Cutting",
+  "item.seed_nurseries.minecraft_bamboo_shoots": "Bamboo Shoots",
+  "item.seed_nurseries.hexerei_mandrake_seeds": "Mandrake Seeds",
+  "item.seed_nurseries.hexerei_mugwort_seeds": "Mugwort Seeds",
+  "item.seed_nurseries.hexerei_yellow_dock_seeds": "Yellow Dock Seeds",
+  "item.seed_nurseries.goety_firethorn_seeds.tooltip": "Fast contact with mature Firethorn can hurt; avoid rushing through it.",
+  "item.seed_nurseries.flower_seeds": "%s Seeds"
+}

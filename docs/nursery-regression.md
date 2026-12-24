@@ -15,10 +15,10 @@ The task selects the nursery namespace, checks production runtime and source arc
 CI checks out the full pack commit in `BC_CI_PACK_REF` and uses its `.github/scripts/prepare-provider-jars.py` to stage indexed providers. Locally, use an existing qualified stage or prepare one from a clean pack checkout:
 
 ```sh
-export BC_CANONICAL_PACK_ROOT=/absolute/path/to/better-content-modpack
+export BC_CANONICAL_PACK_ROOT=/absolute/path/to/good-content-modpack
 export BC_CUSTOM_MOD_JAR_DIR="$(mktemp -d)/providers"
 python3 "$BC_CANONICAL_PACK_ROOT/.github/scripts/prepare-provider-jars.py" \
-  --pack-root "$BC_CANONICAL_PACK_ROOT" --repository better-bumblezone-crops --output "$BC_CUSTOM_MOD_JAR_DIR"
+  --pack-root "$BC_CANONICAL_PACK_ROOT" --repository the-bumblezone-seed-nurseries --output "$BC_CUSTOM_MOD_JAR_DIR"
 ./gradlew verifyFull --max-workers=2 --no-build-cache
 ```
 

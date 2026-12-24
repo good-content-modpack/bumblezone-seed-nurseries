@@ -1,2 +1,2 @@
 pluginManagement { repositories { gradlePluginPortal(); maven("https://maven.minecraftforge.net"); mavenCentral() } }
-rootProject.name = "better-bumblezone-crops"
+rootProject.name = "the-bumblezone-seed-nurseries"

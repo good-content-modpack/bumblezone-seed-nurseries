@@ -22,7 +22,7 @@ if (value != null && value.trim().isEmpty()) throw new GradleException('Empty ca
 def token = new File(nativeRun.workingDirectory).name
 def snapshot = value != null ? file(value).canonicalFile : file('.native-fixture-inputs/' + token + '/manifest.json').canonicalFile
 def descriptor = null
-nativeRun.mods.getByName('better_bumblezone_crops').source(fixture)
+nativeRun.mods.getByName('seed_nurseries').source(fixture)
 nativeRun.args('--mixin', 'bc_crops_native_canonical.mixins.json')
 // Path/attempt are known now. SHA is bound only after this invocation has verified/prepared actual bytes.
 nativeRun.property('bc.crops.canonical.manifest', snapshot.absolutePath)

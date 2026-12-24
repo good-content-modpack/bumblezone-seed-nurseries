@@ -21,17 +21,17 @@ def check(pack, cache):
     def tag(path):
         values = json.loads((resources / path).read_text())['values']
         return {v if isinstance(v, str) else v['id'] for v in values}
-    assert plants == tag('data/better_bumblezone_crops/tags/blocks/decorative_flowers.json')
-    assert {c['seedItem'] for c in catalog} == tag('data/better_bumblezone_crops/tags/items/seeds.json')
-    assert {p for c in catalog for p in c['plantBlocks']} == tag('data/better_bumblezone_crops/tags/blocks/origin/bumblezone.json')
-    dedicated = {c['seedItem'].split(':', 1)[1] for c in catalog if c['seedItem'].startswith('better_bumblezone_crops:')}
-    assets = resources / 'assets/better_bumblezone_crops'
+    assert plants == tag('data/seed_nurseries/tags/blocks/decorative_flowers.json')
+    assert {c['seedItem'] for c in catalog} == tag('data/seed_nurseries/tags/items/seeds.json')
+    assert {p for c in catalog for p in c['plantBlocks']} == tag('data/seed_nurseries/tags/blocks/origin/bumblezone.json')
+    dedicated = {c['seedItem'].split(':', 1)[1] for c in catalog if c['seedItem'].startswith('seed_nurseries:')}
+    assets = resources / 'assets/seed_nurseries'
     tints = json.loads((assets / 'seed_tints.json').read_text())
     assert dedicated == tints.keys()
     assert len(tints.values()) == len(set(tints.values())), 'duplicate seed tint'
     for seed in dedicated:
         model = json.loads((assets / 'models/item' / (seed + '.json')).read_text())
-        assert model['textures']['layer0'] == 'better_bumblezone_crops:item/cultivar_seed'
+        assert model['textures']['layer0'] == 'seed_nurseries:item/cultivar_seed'
     assert all(c['originDimensions'] == ['the_bumblezone:the_bumblezone'] for c in flowers)
     assert all(c['seedItem'] not in c['produce'] for c in flowers)
 
@@ -114,7 +114,7 @@ def check(pack, cache):
         'the_deep_void-1.99.6-forge-1.20.1.jar': ['net/sombrius/thedeepvoid/block/VoidBlossomBlock.class'],
         'goety-2.5.61.1.jar': ['com/Polarice3/Goety/common/blocks/CorpseBlossomBlock.class'],
     }
-    mixin = (root / 'src/main/java/com/bettercontent/betterbumblezonecrops/mixin/ModFlowerBonemealMixin.java').read_text()
+    mixin = (root / 'src/main/java/com/goodcontent/seednurseries/mixin/ModFlowerBonemealMixin.java').read_text()
     assert 'regions_unexplored' not in mixin
     for filename, classes in expected.items():
         assert filename in pinned, 'Re-review optional flower hooks for changed pin: ' + filename
@@ -122,11 +122,11 @@ def check(pack, cache):
             for cls in classes:
                 assert b'm_214148_' in archive.read(cls), 'Native bonemeal override changed: ' + cls
                 assert cls[:-6].replace('/', '.') in mixin
-    configured = set(json.loads((resources / 'better_bumblezone_crops.mixins.json').read_text())['mixins'])
+    configured = set(json.loads((resources / 'seed_nurseries.mixins.json').read_text())['mixins'])
     hooks = {'FlowerGrassBonemealMixin', 'NativeFlowerBonemealMixin', 'ModFlowerBonemealMixin',
              'LotusFlowerGrowthMixin', 'ArsFlowerPlacementMixin', 'FlowerCraftingMixin'}
     assert hooks <= configured, 'Known flower route hook missing from mixin config'
-    sources = root / 'src/main/java/com/bettercontent/betterbumblezonecrops'
+    sources = root / 'src/main/java/com/goodcontent/seednurseries'
     for hook in hooks:
         assert (sources / 'mixin' / (hook + '.java')).is_file(), 'Configured hook lacks source: ' + hook
     if any(name.startswith('natures_spirit-') for name in pinned):
@@ -142,22 +142,22 @@ def check(pack, cache):
         placement = archive.read('com/hollingsworth/arsnouveau/api/ritual/features/PlaceBlockFeature.class')
         assert b'onPlace' in placement and b'm_40576_' in placement, 'Re-review scoped Ars flower placement hook'
     assert 'instanceof net.minecraft.world.entity.animal.sniffer.Sniffer' in (sources / 'CultivarLootModifier.java').read_text()
-    compat = root.parent / 'better-compat-fixes'
-    classification = (compat / 'src/main/java/com/bettercontent/bettercompatfixes/compat/DecorativeFlowerPolicy.java').read_text()
-    assert 'new ResourceLocation("better_bumblezone_crops", "decorative_flowers")' in classification
+    compat = root.parent / 'cross-mod-fixes-and-tweaks'
+    classification = (compat / 'src/main/java/com/goodcontent/crossmodfixes/compat/DecorativeFlowerPolicy.java').read_text()
+    assert 'new ResourceLocation("seed_nurseries", "decorative_flowers")' in classification
     assert 'BlockTags.FLOWERS' not in classification
     # The standalone Compat GameTests use a declared, nonshipping representative subset.
     # Check it against the actual canonical classification, never against a cached registry dump.
-    fixture = set(json.loads((compat / 'src/nativeFixture/resources/data/better_bumblezone_crops/tags/blocks/decorative_flowers.json').read_text())['values'])
+    fixture = set(json.loads((compat / 'src/nativeFixture/resources/data/seed_nurseries/tags/blocks/decorative_flowers.json').read_text())['values'])
     assert fixture <= plants and not fixture.intersection(exclusions)
     assert {'minecraft:dandelion', 'minecraft:sunflower', 'minecraft:pink_petals', 'minecraft:spore_blossom'} <= fixture
-    assert not (compat / 'src/main/resources/data/better_bumblezone_crops/tags/blocks/decorative_flowers.json').exists(), 'Duplicate production classification in Compat'
+    assert not (compat / 'src/main/resources/data/seed_nurseries/tags/blocks/decorative_flowers.json').exists(), 'Duplicate production classification in Compat'
     print(f'Flower source/resource contracts passed: {len(flowers)} definitions; {len(pinned)} hash-pinned native inputs. No build or runtime acceptance.')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--pack-root', type=Path, default=Path(__file__).resolve().parents[3] / 'better-content-modpack')
+    parser.add_argument('--pack-root', type=Path, default=Path(__file__).resolve().parents[3] / 'good-content-modpack')
     parser.add_argument('--native-cache', type=Path, default=Path.home() / '.cache/bc/packwiz-downloads/mods')
     args = parser.parse_args()
     check(args.pack_root, args.native_cache)

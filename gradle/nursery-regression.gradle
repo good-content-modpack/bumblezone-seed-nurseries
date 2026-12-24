@@ -19,7 +19,7 @@ nativeRun.parent(minecraft.runs.getByName('gameTestServer'))
 nativeRun.workingDirectory(directory)
 nativeRun.property('forge.enableGameTest', 'true')
 nativeRun.property('forge.gameTestServer', 'true')
-nativeRun.property('forge.enabledGameTestNamespaces', 'better_bumblezone_crops_nursery')
+nativeRun.property('forge.enabledGameTestNamespaces', 'seed_nurseries_nursery')
 nativeRun.arg('--nogui')
 nativeRun.mods.getByName(project.property('mod_id')).source(fixture)
 
@@ -39,7 +39,7 @@ spawn-protection=0
 max-tick-time=60000
 '''
         project.copy { from('src/main/resources/gameteststructures/empty.snbt'); into(new File(directory, 'gameteststructures')) }
-        logger.lifecycle('Nursery native fresh UUID world: ' + directory + '; existing world=false; namespace=better_bumblezone_crops_nursery')
+        logger.lifecycle('Nursery native fresh UUID world: ' + directory + '; existing world=false; namespace=seed_nurseries_nursery')
     }
 }
 tasks.matching { it.name.startsWith('prepareRunNurseryGameTestServer') }.configureEach { dependsOn(prepare) }
@@ -67,7 +67,7 @@ tasks.matching { it.name == 'runNurseryGameTestServer' }.configureEach {
         if (file(nativeRun.workingDirectory).canonicalFile != directory.canonicalFile ||
                 Files.exists(new File(directory, 'world').toPath(), LinkOption.NOFOLLOW_LINKS))
             throw new GradleException('Nursery working-directory drift or existing world')
-        if (nativeRun.properties['forge.enabledGameTestNamespaces'] != 'better_bumblezone_crops_nursery')
+        if (nativeRun.properties['forge.enabledGameTestNamespaces'] != 'seed_nurseries_nursery')
             throw new GradleException('Nursery namespace drift')
     }
     doLast {

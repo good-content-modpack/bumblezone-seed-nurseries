@@ -16,8 +16,8 @@ sha = lambda b: hashlib.sha256(b).hexdigest()
 ROOT_DATA_OWNER_VERSION = 'bc.crops.root_data_owner.v1'
 ROOT_DATA_OWNERS = frozenset({
     'root://mods/better-chemlib-hazards-0.2.0.jar',
-    'root://mods/better-wild-fruit-trees-0.1.1.jar',
-    'root://mods/better-bumblezone-crops-0.1.0.jar',
+    'root://mods/dynamic-trees-and-fruits-delight-wild-fruit-trees-and-berry-bushes-0.1.1.jar',
+    'root://mods/the-bumblezone-seed-nurseries-0.1.0.jar',
 })
 OWNER_METADATA = ('META-INF/mods.toml', 'pack.mcmeta')
 
@@ -216,7 +216,7 @@ def verify(root, archives, policy=None):
                 if value['origin'].startswith('root://'):
                     owner = dict(kind='canonical_factory', group='bc_crops_canonical_source', pack_id='bc_crops_canonical_source')
                 elif value['origin'].startswith('source://'):
-                    owner = dict(kind='source_mod', group='source://better_bumblezone_crops', owner_mod_ids=['better_bumblezone_crops'])
+                    owner = dict(kind='source_mod', group='source://seed_nurseries', owner_mod_ids=['seed_nurseries'])
                 else:
                     import tomllib
                     metadata = inputs.resource(value['origin'], 'META-INF/mods.toml')

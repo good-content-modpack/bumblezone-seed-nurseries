@@ -1,6 +1,6 @@
 {
   "recipe": "TRANSFORMED nonshipping replace=true index: canonical order intersected with the exact SDK and source declarations, before any codec parsing",
-  "required_ids": ["better_bumblezone_crops:propagation", "ars_nouveau:dungeon_loot"],
+  "required_ids": ["seed_nurseries:propagation", "ars_nouveau:dungeon_loot"],
   "native_loader_apply": {
     "forge_version": "47.4.29",
     "class_resource": "net/minecraftforge/common/loot/LootModifierManager.class",

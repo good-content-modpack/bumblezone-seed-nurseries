@@ -3,7 +3,7 @@ import java.nio.file.LinkOption
 import java.util.UUID
 
 plugins { java; id("net.minecraftforge.gradle") version "6.0.54"; id("org.spongepowered.mixin") version "0.7.38" }
-group = "com.bettercontent"
+group = "com.goodcontent"
 version = property("mod_version") as String
 base { archivesName.set(property("artifact_name") as String) }
 java { toolchain.languageVersion.set(JavaLanguageVersion.of(17)); withSourcesJar() }
@@ -26,7 +26,7 @@ minecraft {
     runs {
         configureEach { workingDirectory(project.file("run")); property("forge.logging.console.level", "info"); property("mixin.env.remapRefMap","true"); property("mixin.env.refMapRemappingFile","${projectDir}/build/createSrgToMcp/output.srg"); mods { create(property("mod_id") as String) { source(sourceSets.main.get()) } } }
         create("client"); create("server") { arg("--nogui") }
-        create("gameTestServer") { workingDirectory(gameTestAttempt); property("forge.enableGameTest","true"); property("forge.gameTestServer","true"); property("forge.enabledGameTestNamespaces","better_bumblezone_crops"); arg("--nogui") }
+        create("gameTestServer") { workingDirectory(gameTestAttempt); property("forge.enableGameTest","true"); property("forge.gameTestServer","true"); property("forge.enabledGameTestNamespaces","seed_nurseries"); arg("--nogui") }
     }
 }
 repositories { maven("https://maven.minecraftforge.net"); maven("https://cursemaven.com"); mavenCentral() }
@@ -53,7 +53,7 @@ tasks.processResources {
     inputs.properties(props); filesMatching(listOf("META-INF/mods.toml", "pack.mcmeta")) { expand(props) }
 }
 
-mixin { add(sourceSets.main.get(), "better_bumblezone_crops.refmap.json"); config("better_bumblezone_crops.mixins.json") }
+mixin { add(sourceSets.main.get(), "seed_nurseries.refmap.json"); config("seed_nurseries.mixins.json") }
 
 val syncGameTestStructures by tasks.registering(Copy::class) { from("src/main/resources/gameteststructures"); into(gameTestAttempt.resolve("gameteststructures")) }
 tasks.matching { it.name.startsWith("prepareRunGameTestServer") }.configureEach { dependsOn(syncGameTestStructures) }

@@ -107,7 +107,7 @@ def verify(root, bindings):
     declare(source_origin, source_index)
     for name, mid in paths.items():
         if (source/name).exists():
-            owner = dict(kind='source_mod', group='source://better_bumblezone_crops', owner_mod_ids=['better_bumblezone_crops'])
+            owner = dict(kind='source_mod', group='source://seed_nurseries', owner_mod_ids=['seed_nurseries'])
             definitions[mid].append((source_origin + name, owner, ordinary(source/name).read_bytes()))
 
     selected = projection(canonical, declarations, policy['required_ids'])

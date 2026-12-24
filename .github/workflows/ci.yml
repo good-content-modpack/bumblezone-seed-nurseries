@@ -14,7 +14,7 @@ jobs:
     timeout-minutes: 45
     env:
       BC_CI_PACK_REF: ${{ vars.BC_CI_PACK_REF }}
-      BC_CANONICAL_PACK_ROOT: ${{ github.workspace }}/better-content-modpack
+      BC_CANONICAL_PACK_ROOT: ${{ github.workspace }}/good-content-modpack
       BC_CUSTOM_MOD_JAR_DIR: ${{ github.workspace }}/native-ci/providers
     steps:
       - name: Require immutable provider baseline
@@ -22,13 +22,13 @@ jobs:
         run: '[[ "$BC_CI_PACK_REF" =~ ^[0-9a-f]{40}$ ]] || { echo "Set BC_CI_PACK_REF to a reviewed full pack commit"; exit 1; }'
       - uses: actions/checkout@v4
         with:
-          path: mod_source/better-bumblezone-crops
+          path: mod_source/the-bumblezone-seed-nurseries
       - name: Check out pinned pack inputs
         uses: actions/checkout@v4
         with:
           repository: good-content-modpack/good-content-modpack
           ref: ${{ env.BC_CI_PACK_REF }}
-          path: better-content-modpack
+          path: good-content-modpack
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -39,14 +39,14 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Prepare verified providers and canonical native inputs
         run: >-
-          python3 better-content-modpack/.github/scripts/prepare-provider-jars.py
-          --pack-root better-content-modpack --repository better-bumblezone-crops
+          python3 good-content-modpack/.github/scripts/prepare-provider-jars.py
+          --pack-root good-content-modpack --repository the-bumblezone-seed-nurseries
           --output native-ci/providers
       - name: Verify repository
-        working-directory: mod_source/better-bumblezone-crops
+        working-directory: mod_source/the-bumblezone-seed-nurseries
         run: ./gradlew --no-daemon --max-workers=2 --no-build-cache verifyFull
       - name: Verify isolated nursery
-        working-directory: mod_source/better-bumblezone-crops
+        working-directory: mod_source/the-bumblezone-seed-nurseries
         run: ./gradlew --no-daemon --max-workers=2 --no-build-cache runNurseryGameTestServer
       - name: Preserve verification evidence
         if: always()
@@ -54,12 +54,12 @@ jobs:
         with:
           name: repository-verification
           path: |
-            mod_source/better-bumblezone-crops/build/reports/
-            mod_source/better-bumblezone-crops/build/test-results/
-            mod_source/better-bumblezone-crops/run-gametest/attempts/*/logs/
-            mod_source/better-bumblezone-crops/run-gametest/attempts/*/*proof.json
-            mod_source/better-bumblezone-crops/.native-fixture-inputs/*/manifest.json
-            mod_source/better-bumblezone-crops/run-nursery-gametest/attempts/*/logs/
+            mod_source/the-bumblezone-seed-nurseries/build/reports/
+            mod_source/the-bumblezone-seed-nurseries/build/test-results/
+            mod_source/the-bumblezone-seed-nurseries/run-gametest/attempts/*/logs/
+            mod_source/the-bumblezone-seed-nurseries/run-gametest/attempts/*/*proof.json
+            mod_source/the-bumblezone-seed-nurseries/.native-fixture-inputs/*/manifest.json
+            mod_source/the-bumblezone-seed-nurseries/run-nursery-gametest/attempts/*/logs/
             native-ci/providers/providers.json
           if-no-files-found: ignore
           retention-days: 14

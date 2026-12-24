@@ -81,7 +81,7 @@ class NativeFixtureTest(unittest.TestCase):
 
     def test_flower_lamp_is_authored_before_execution_and_deadline_remains_twenty(self):
         root = fixture.ROOT
-        source = (root / 'src/main/java/com/bettercontent/betterbumblezonecrops/FlowerGameTests.java').read_text()
+        source = (root / 'src/main/java/com/goodcontent/seednurseries/FlowerGameTests.java').read_text()
         self.assertRegex(source, r'@GameTest\(template = "flower_lit", timeoutTicks = 20\)\s+public static void flowerRelocationConservesQuantity')
         template = (root / 'src/main/resources/gameteststructures/flower_lit.snbt').read_text()
         # StructureBlockEntity loads at structurePos=(0,1,0), while
@@ -92,7 +92,7 @@ class NativeFixtureTest(unittest.TestCase):
         self.assertIn('data:[{pos:[3,0,2],state:"minecraft:glowstone"}]', template)
         self.assertNotIn('blocks:', template)
         self.assertNotIn('Name:', template)
-        proof = (root / 'src/nativeFixture/java/com/bettercontent/betterbumblezonecrops/nativefixture/CanonicalCompatProviderProof.java').read_text()
+        proof = (root / 'src/nativeFixture/java/com/goodcontent/seednurseries/nativefixture/CanonicalCompatProviderProof.java').read_text()
         self.assertIn('NbtUtils.snbtToStructure(templateText)', proof)
         self.assertIn('binaryShape.getList("palette", 10).isEmpty()', proof)
         body = source.split('void flowerRelocationConservesQuantity', 1)[1].split('@GameTest', 1)[0]
