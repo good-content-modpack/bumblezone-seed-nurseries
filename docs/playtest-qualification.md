@@ -1,4 +1,4 @@
-# Bumblezone Seed Nurseries — playtest qualification inventory
+# The Bumblezone: Seed Nurseries — playtest qualification inventory
 
 **Status: source inventory and test-authoring assessment, not an execution result.** No tests, builds, native worlds, clients, or pack tiers were run for this document. Build 69 is a candidate reference, not evidence that this checkout's code is installed in that candidate. Compare the staged jar's source identity and pack manifest with this checkout before attributing any result to the shipped mod. The friends' shared Lineage world has not begun.
 
